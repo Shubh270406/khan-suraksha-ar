@@ -12,7 +12,8 @@ import {
   CheckCircle2, 
   AlertCircle,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  ChevronRight
 } from 'lucide-react';
 
 export default function WorkerLoginPage({ onLoginSuccess }) {
@@ -265,7 +266,7 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
 
             {/* Quick Demo Miner Selector */}
             <div>
-              <div style={{ fontSize: '0.76rem', fontWeight: '700', color: '#475569', marginBottom: '0.5rem' }}>
+              <div style={{ fontSize: '0.80rem', fontWeight: '700', color: '#334155', marginBottom: '0.5rem' }}>
                 {t.demoMinersTitle}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
@@ -276,21 +277,30 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
                       key={m.code}
                       type="button"
                       onClick={() => handleSelectDemoMiner(m)}
+                      aria-label={`Select demo profile for ${m.name}, code ${m.code}`}
                       style={{
-                        padding: '0.5rem',
+                        padding: '0.55rem',
                         textAlign: 'left',
                         background: isSelected ? '#EBF3FC' : '#F8FAFC',
                         border: isSelected ? '2px solid #0c4e7e' : '1px solid #CBD5E1',
-                        borderRadius: '3px',
-                        cursor: 'pointer'
+                        borderRadius: '4px',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.35rem',
+                        transition: 'border-color 0.15s ease'
                       }}
                     >
-                      <div style={{ fontSize: '0.8rem', fontWeight: '700', color: '#0c4e7e' }}>
-                        {m.name}
+                      <div>
+                        <div style={{ fontSize: '0.82rem', fontWeight: '700', color: '#0c4e7e' }}>
+                          {m.name}
+                        </div>
+                        <div style={{ fontSize: '0.74rem', color: '#64748B' }}>
+                          {m.code} • {m.sector}
+                        </div>
                       </div>
-                      <div style={{ fontSize: '0.7rem', color: '#64748B' }}>
-                        {m.code} • {m.sector}
-                      </div>
+                      <ChevronRight size={14} color={isSelected ? '#0c4e7e' : '#94A3B8'} aria-hidden="true" />
                     </button>
                   );
                 })}
@@ -386,8 +396,8 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
                 />
                 <HardHat size={18} color="#64748B" style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)' }} />
               </div>
-              <span style={{ fontSize: '0.72rem', color: '#64748B', display: 'block', marginTop: '0.25rem' }}>
-                Try <strong>JH-WRK-001</strong> (Birsa Hansda) or <strong>JH-WRK-002</strong> (Shibu Soren)
+              <span style={{ fontSize: '0.80rem', color: '#475569', display: 'block', marginTop: '0.35rem', lineHeight: 1.4 }}>
+                Try <strong style={{ color: '#0c4e7e' }}>JH-WRK-001</strong> (Birsa Hansda) or <strong style={{ color: '#0c4e7e' }}>JH-WRK-002</strong> (Shibu Soren)
               </span>
             </div>
 
@@ -415,7 +425,7 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
                 />
                 <KeyRound size={18} color="#64748B" style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)' }} />
               </div>
-              <span style={{ fontSize: '0.72rem', color: '#64748B', display: 'block', marginTop: '0.25rem' }}>
+              <span style={{ fontSize: '0.80rem', color: '#475569', display: 'block', marginTop: '0.35rem', lineHeight: 1.4 }}>
                 {t.workerPinHelp}
               </span>
             </div>

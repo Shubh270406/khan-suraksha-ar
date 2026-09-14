@@ -64,10 +64,18 @@
   --safety-red: #9B1C1C;
   --ar-cyan: #0c4e7e;
   
-  --text-primary: #1A202C;       /* WCAG 2.1 AA High Contrast Body Text */
-  --text-secondary: #4A5568;     /* Supporting Metadata */
-  --text-muted: #718096;         /* Captions & Dates */
+  --text-primary: #1E293B;       /* High-contrast body text */
+  --text-secondary: #475569;     /* Supporting metadata */
+  --text-muted: #64748B;         /* Captions & helper text */
   --text-white: #FFFFFF;
+  
+  /* Standard 6-Step Modular Typographic Scale */
+  --text-xs: 0.75rem;            /* 12px - Badges, metadata, fine print */
+  --text-sm: 0.875rem;           /* 14px - Secondary body, labels, hints */
+  --text-base: 1rem;             /* 16px - Standard body copy, inputs */
+  --text-md: 1.125rem;           /* 18px - Subheadings, card titles */
+  --text-lg: 1.25rem;            /* 20px - Section headers */
+  --text-xl: 1.5rem;             /* 24px - Page headers, KPI numerals */
   
   /* Form & Radius Metrics */
   --radius-sm: 3px;
@@ -75,11 +83,10 @@
   --radius-lg: 6px;
   --radius-full: 9999px;
   
-  /* Official Jharkhand State Portal Typography (jharkhand.gov.in/mines) */
+  /* Consolidated Official Jharkhand State Portal Typography (3-family system) */
   --font-heading: 'Roboto Slab', 'Noto Sans Devanagari', Georgia, serif;
   --font-slab: 'Roboto Slab', serif;
-  --font-sans: 'Open Sans', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-subheading: 'Lato', 'Raleway', sans-serif;
+  --font-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Roboto Slab', serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   --font-ol-chiki: 'Noto Sans Ol Chiki', 'Open Sans', sans-serif;
@@ -415,6 +422,31 @@ h4 { font-size: 1.05rem; }
 
 .gov-btn-gold:hover {
   background-color: var(--gov-gold-dark) !important;
+}
+
+.gov-btn-gated {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #FFFBEB !important;
+  color: #92400E !important;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #F59E0B !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.gov-btn-gated:hover {
+  background-color: #FEF3C7 !important;
+  border-color: #D97706 !important;
+  color: #78350F !important;
 }
 
 /* ==========================================================================

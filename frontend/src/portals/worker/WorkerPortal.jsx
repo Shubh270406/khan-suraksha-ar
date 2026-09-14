@@ -483,78 +483,75 @@ export default function WorkerPortal({ onActivityOccurred, workerSection = 'modu
 
           {/* Section Header */}
           <div id="worker-modules-section" style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: '1rem',
+            marginBottom: '1.25rem',
             paddingBottom: '0.5rem',
             borderBottom: '2px solid #E2E8F0'
           }}>
-            <div>
-              <h3 style={{ fontSize: '1.25rem', color: '#0c4e7e', fontWeight: '800', fontFamily: 'var(--font-heading)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
+              <h3 style={{ fontSize: '1.25rem', color: '#0c4e7e', fontWeight: '800', fontFamily: 'var(--font-heading)', margin: 0 }}>
                 {t.modulesSectionTitle}
               </h3>
-              <p style={{ fontSize: '0.85rem', color: '#64748B' }}>
-                {t.modulesSectionSubtitle}
-              </p>
+              <button
+                type="button"
+                onClick={() => speak(language === 'sat' ? "ᱥᱮᱸᱜᱮᱞ ᱤᱬᱤᱡ ᱟᱨᱵᱟᱝ ᱜᱮᱥ ᱡᱚᱨᱚ ᱥᱮᱪᱮᱫ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾" : "आग एवं विस्फोट अथवा गैस रिसाव सिमुलेशन शुरू करने के लिए मॉड्यूल चुनें।")}
+                className="gov-btn-secondary"
+                style={{ padding: '0.25rem 0.65rem', fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                aria-label={`${t.audioGuidanceBtn}: Spoken overview`}
+              >
+                <Volume2 size={13} aria-hidden="true" />
+                <span>{t.audioGuidanceBtn}</span>
+              </button>
             </div>
-
-            <button
-              onClick={() => speak(language === 'sat' ? "ᱥᱮᱸᱜᱮᱞ ᱤᱬᱤᱡ ᱟᱨᱵᱟᱝ ᱜᱮᱥ ᱡᱚᱨᱚ ᱥᱮᱪᱮᱫ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾" : "आग एवं विस्फोट अथवा गैस रिसाव सिमुलेशन शुरू करने के लिए मॉड्यूल चुनें।")}
-              className="gov-btn-secondary"
-              style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}
-            >
-              <Volume2 size={14} />
-              <span>{t.audioGuidanceBtn}</span>
-            </button>
+            <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0 }}>
+              {t.modulesSectionSubtitle}
+            </p>
           </div>
 
-          {/* Android 10+ Dedicated Mobile App Banner (Underground Offline Mining Mode) */}
+          {/* Android 10+ Dedicated Mobile App Banner (Refined, compact utility bar) */}
           <div style={{
-            background: 'linear-gradient(135deg, #0f2d4a 0%, #0c4e7e 100%)',
-            color: '#FFFFFF',
+            background: '#F0F9FF',
+            border: '1px solid #B4D3F7',
             borderRadius: '6px',
-            padding: '1rem 1.25rem',
+            padding: '0.75rem 1rem',
             marginBottom: '1.5rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '1rem',
-            boxShadow: '0 2px 8px rgba(12, 78, 126, 0.15)',
-            border: '1px solid rgba(255,255,255,0.1)'
+            gap: '0.85rem',
+            boxShadow: '0 1px 3px rgba(12, 78, 126, 0.08)'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <div style={{
-                width: '42px',
-                height: '42px',
+                width: '38px',
+                height: '38px',
                 borderRadius: '6px',
-                background: 'rgba(255,255,255,0.15)',
+                background: '#E0F2FE',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <Smartphone size={22} color="#2EE59D" />
+                <Smartphone size={20} color="#0c4e7e" aria-hidden="true" />
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: '800', color: '#FFFFFF' }}>
-                    {language === 'sat' ? 'खान सुरक्षा - ᱮᱱᱰᱨᱚᱭᱮᱰ ᱑᱐+ ᱢᱚᱵᱟᱭᱤᱞ ᱮᱯ' : language === 'hi' ? 'खान सुरक्षा - Android 10+ स्टैंडअलोन मोबाइल ऐप' : 'Khan Suraksha - Android 10+ Standalone Mobile App'}
+                  <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: '700', color: '#0c4e7e' }}>
+                    {language === 'sat' ? 'Khan Suraksha - ᱮᱱᱰᱨᱚᱭᱮᱰ ᱮᱯ' : language === 'hi' ? 'खान सुरक्षा - Android 10+ ऐप' : 'Khan Suraksha Standalone Mobile APK'}
                   </h4>
                   <span style={{
                     background: '#10B981',
                     color: '#FFFFFF',
-                    fontSize: '0.68rem',
-                    fontWeight: '800',
-                    padding: '0.1rem 0.45rem',
+                    fontSize: '0.75rem',
+                    fontWeight: '700',
+                    padding: '0.15rem 0.5rem',
                     borderRadius: '3px'
                   }}>
                     API 29+ (Android 10 - 15+)
                   </span>
                 </div>
-                <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#CBD5E1' }}>
-                  {language === 'sat' ? 'ᱠᱷᱟᱫᱟᱱ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱵᱮᱜᱚᱨ ᱓D AR ᱥᱮᱪᱮᱫ, ᱠᱮᱢᱮᱨᱟ ᱟᱨ ᱥᱟᱨᱴᱤᱯᱷᱤᱠᱮᱴ ᱞᱟᱹᱜᱤᱫ APK ᱤᱱᱥᱴᱚᱞ ᱢᱮ᱾' : language === 'hi' ? 'भूगर्भीय खदानों में 100% ऑफ़लाइन 3D AR अभ्यास, कैमरा लाइव फीड एवं डिजिटल प्रमाणपत्र के लिए स्टैंडअलोन ऐप इंस्टॉल करें।' : 'Dedicated offline mobile APK for underground colliery training with native WebGL 3D AR, camera feeds, and offline DGMS ledger.'}
+                <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#475569' }}>
+                  {language === 'sat' ? 'ᱠᱷᱟᱫᱟᱱ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱵᱮᱜᱚᱨ ᱓D AR ᱥᱮᱪᱮᱫ ᱞᱟᱹᱜᱤᱫ APK ᱤᱱᱥᱴᱚᱞ ᱢᱮ᱾' : language === 'hi' ? 'भूगर्भीय खदानों में 100% ऑफ़लाइन 3D AR अभ्यास के लिए ऐप डाउनलोड करें।' : 'Dedicated offline APK for underground colliery training with WebGL 3D AR.'}
                 </p>
               </div>
             </div>
@@ -562,30 +559,30 @@ export default function WorkerPortal({ onActivityOccurred, workerSection = 'modu
             <a
               href="/khan-suraksha-android10+.apk"
               download="khan-suraksha-android10+.apk"
-              className="gov-btn-primary"
+              className="gov-btn-secondary"
               style={{
-                background: '#2EE59D',
-                color: '#0F172A',
-                fontWeight: '800',
+                background: '#FFFFFF',
+                color: '#0c4e7e',
+                fontWeight: '700',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.5rem 1rem',
+                gap: '0.4rem',
+                padding: '0.45rem 0.85rem',
                 borderRadius: '4px',
-                fontSize: '0.82rem',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+                fontSize: '0.80rem',
+                border: '1.5px solid #0c4e7e'
               }}
             >
-              <Download size={15} />
+              <Download size={14} aria-hidden="true" />
               <span>{language === 'sat' ? 'APK ᱰᱟᱣᱩᱱᱞᱚᱰ (᱑᱘ MB)' : language === 'hi' ? 'डाउनलोड ऐप (18 MB)' : 'Download APK (18 MB)'}</span>
             </a>
           </div>
 
-          {/* Training Modules Grid (Formal Light Cards) */}
+          {/* Training Modules Grid (Balanced Responsive Layout) */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '1.25rem',
             marginBottom: '2.5rem'
           }}>
@@ -687,12 +684,11 @@ export default function WorkerPortal({ onActivityOccurred, workerSection = 'modu
                       </button>
                     ) : (
                       <button
+                        type="button"
                         onClick={() => handleOpenDgmsCodeModal(mod)}
-                        className="gov-btn-primary"
+                        className="gov-btn-gated"
                         style={{
                           width: '100%',
-                          padding: '0.65rem',
-                          background: '#0c4e7e',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -700,7 +696,7 @@ export default function WorkerPortal({ onActivityOccurred, workerSection = 'modu
                           cursor: 'pointer'
                         }}
                       >
-                        <KeyRound size={15} />
+                        <Lock size={15} color="#B45309" aria-hidden="true" />
                         <span>{t.enterDgmsCodeBtn || 'Enter DGMS Code to Access'}</span>
                       </button>
                     )}

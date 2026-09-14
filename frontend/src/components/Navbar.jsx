@@ -113,9 +113,10 @@ export default function Navbar({
         background: '#FFFBEB',
         borderBottom: '1px solid #FCD34D',
         color: '#92400E',
-        padding: '0.35rem 1.25rem',
-        fontSize: '0.74rem',
-        fontWeight: '600',
+        padding: '0.45rem 1.25rem',
+        fontSize: '0.8125rem',
+        fontWeight: '500',
+        lineHeight: 1.45,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -126,12 +127,10 @@ export default function Navbar({
         <span style={{
           background: '#D97706',
           color: '#FFFFFF',
-          padding: '0.1rem 0.45rem',
+          padding: '0.15rem 0.5rem',
           borderRadius: '3px',
-          fontSize: '0.66rem',
-          fontWeight: '800',
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase'
+          fontSize: '0.75rem',
+          fontWeight: '700'
         }}>
           {t.sihAcademicBadge}
         </span>
@@ -262,67 +261,80 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Multilingual Voiceover Toggle */}
+            {/* Multilingual Voiceover Toggle (Interactive Switch Button) */}
             <button
               type="button"
+              role="switch"
+              aria-checked={audioEnabled}
               onClick={() => setAudioEnabled(!audioEnabled)}
-              title={audioEnabled ? "Speech synthesis active" : "Speech narration muted"}
+              title={audioEnabled ? "Speech synthesis active (click to mute)" : "Speech narration muted (click to enable)"}
               aria-label="Toggle Speech Synthesis Narration"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.3rem',
-                padding: '0.2rem 0.5rem',
-                fontSize: '0.72rem',
+                gap: '0.35rem',
+                padding: '0.25rem 0.6rem',
+                fontSize: '0.75rem',
                 fontWeight: '600',
-                background: audioEnabled ? '#EAF5EC' : '#283747',
-                color: audioEnabled ? '#1E7B34' : '#E2E8F0',
-                border: audioEnabled ? '1px solid #2EE59D' : '1px solid #4B5563',
-                borderRadius: '2px',
-                cursor: 'pointer'
+                background: audioEnabled ? '#124E7E' : '#283747',
+                color: '#FFFFFF',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)'
               }}
             >
-              {audioEnabled ? <Volume2 size={12} color="#1E7B34" /> : <VolumeX size={12} />}
+              {audioEnabled ? <Volume2 size={13} color="#2EE59D" aria-hidden="true" /> : <VolumeX size={13} aria-hidden="true" />}
               <span>{audioEnabled ? (isSpeaking ? t.speaking : t.soundOn) : t.soundOff}</span>
             </button>
 
-            {/* Offline Sync Status Indicator */}
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              padding: '0.15rem 0.5rem',
-              borderRadius: '2px',
-              border: isOnline ? '1px solid #2EE59D' : '1px solid #F59E0B',
-              background: isOnline ? 'rgba(46, 229, 157, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-              color: isOnline ? '#2EE59D' : '#F59E0B',
-              fontSize: '0.72rem',
-              fontWeight: '600'
-            }}>
-              {isOnline ? <Wifi size={11} /> : <WifiOff size={11} />}
+            {/* Offline Sync Status Indicator (Passive Telemetry Badge) */}
+            <div 
+              role="status"
+              aria-live="polite"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.2rem 0.55rem',
+                borderRadius: '12px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                color: '#CBD5E1',
+                fontSize: '0.75rem',
+                fontWeight: '500',
+                cursor: 'default'
+              }}
+            >
+              <span style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: isOnline ? '#2EE59D' : '#F59E0B',
+                display: 'inline-block'
+              }} aria-hidden="true" />
               <span>{isOnline ? t.cloudSynced : `${t.offlineCount} (${pendingSyncCount})`}</span>
               {pendingSyncCount > 0 && isOnline && (
                 <button
                   onClick={triggerSync}
                   disabled={isSyncing}
                   style={{
-                    marginLeft: '0.25rem',
+                    marginLeft: '0.35rem',
                     background: '#2EE59D',
                     color: '#000000',
                     border: 'none',
                     borderRadius: '2px',
-                    padding: '0.1rem 0.35rem',
-                    cursor: 'pointer',
-                    fontSize: '0.65rem',
-                    fontWeight: '700'
+                    padding: '0.1rem 0.4rem',
+                    fontSize: '0.7rem',
+                    fontWeight: '700',
+                    cursor: 'pointer'
                   }}
                 >
-                  {isSyncing ? '...' : t.syncNow}
+                  {isSyncing ? t.syncing : t.syncNow}
                 </button>
               )}
             </div>
 
-            {/* Android 10+ Standalone App Download */}
+            {/* Android 10+ Standalone App Download (Interactive Action Button) */}
             <a
               href="/khan-suraksha-android10+.apk"
               download="khan-suraksha-android10+.apk"
@@ -330,19 +342,20 @@ export default function Navbar({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.3rem',
-                padding: '0.18rem 0.5rem',
-                fontSize: '0.72rem',
+                gap: '0.35rem',
+                padding: '0.25rem 0.6rem',
+                fontSize: '0.75rem',
                 fontWeight: '700',
-                background: '#065F46',
-                color: '#A7F3D0',
-                border: '1px solid #059669',
-                borderRadius: '3px',
+                background: '#047857',
+                color: '#FFFFFF',
+                border: '1px solid #10B981',
+                borderRadius: '4px',
                 textDecoration: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
+                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)'
               }}
             >
-              <Smartphone size={12} color="#34D399" />
+              <Download size={12} color="#FFFFFF" aria-hidden="true" />
               <span>Android 10+ App</span>
             </a>
 
