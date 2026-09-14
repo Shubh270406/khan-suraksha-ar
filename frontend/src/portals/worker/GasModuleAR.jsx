@@ -142,7 +142,7 @@ export default function GasModuleAR({ onComplete, onCancel }) {
         });
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          videoRef.current.play();
+          videoRef.current.play().catch(() => {});
           setCameraActive(true);
         }
       } catch (err) {
@@ -256,7 +256,9 @@ export default function GasModuleAR({ onComplete, onCancel }) {
       {/* Background Camera */}
       <video
         ref={videoRef}
+        autoPlay
         playsInline
+        webkit-playsinline="true"
         muted
         style={{
           position: 'absolute',

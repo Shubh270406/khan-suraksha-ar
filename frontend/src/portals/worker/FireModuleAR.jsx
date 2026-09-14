@@ -122,7 +122,7 @@ export default function FireModuleAR({ onComplete, onCancel }) {
         });
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          videoRef.current.play();
+          videoRef.current.play().catch(() => {});
           setCameraActive(true);
         }
       } catch (err) {
@@ -368,7 +368,9 @@ export default function FireModuleAR({ onComplete, onCancel }) {
       {/* Background Camera Feed */}
       <video
         ref={videoRef}
+        autoPlay
         playsInline
+        webkit-playsinline="true"
         muted
         style={{
           position: 'absolute',

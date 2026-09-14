@@ -11,5 +11,10 @@
     "allowMixedContent": true,
     "captureInput": true,
     "backgroundColor": "#0c4e7e"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0c4e7e",
+    "preferredContentMode": "mobile"
   }
 }
