@@ -14,8 +14,10 @@ import {
   AlertCircle,
   KeyRound,
   CheckCircle2,
-  Globe
+  Globe,
+  Smartphone
 } from 'lucide-react';
+import { isNativeApp } from '../../utils/platform';
 
 export default function AdminLoginPage({ onLoginSuccess }) {
   const { loginAdmin } = useAuth();
@@ -76,38 +78,66 @@ export default function AdminLoginPage({ onLoginSuccess }) {
       alignItems: 'center',
       justifyContent: 'center'
     }}>
-      {/* Top Language Bar */}
+      {/* Top Utility & Language Bar */}
       <div style={{
         maxWidth: '1000px',
         width: '100%',
         display: 'flex',
-        justifyContent: 'flex-end',
+        justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: '1rem',
-        gap: '0.5rem'
+        gap: '0.5rem',
+        flexWrap: 'wrap'
       }}>
-        <Globe size={14} color="#2EE59D" />
-        <span style={{ fontSize: '0.78rem', color: '#E2E8F0', fontWeight: '600' }}>
-          {t.selectLanguage}:
-        </span>
-        <select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-          style={{
-            padding: '0.2rem 0.6rem',
-            borderRadius: '4px',
-            border: '1px solid rgba(255,255,255,0.2)',
-            background: '#1b2733',
-            color: '#FFFFFF',
-            fontWeight: '700',
-            fontSize: '0.78rem',
-            cursor: 'pointer'
-          }}
-        >
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
-        </select>
+        {!isNativeApp() ? (
+          <a
+            href="/khan-suraksha-android10+.apk"
+            download="khan-suraksha-android10+.apk"
+            title="Download Khan Suraksha Mobile APK (Android 10+ / API 29+)"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.25rem 0.65rem',
+              background: '#047857',
+              color: '#FFFFFF',
+              border: '1px solid #10B981',
+              borderRadius: '4px',
+              fontSize: '0.76rem',
+              fontWeight: '700',
+              textDecoration: 'none',
+              boxShadow: '0 1px 2px rgba(0,0,0,0.2)'
+            }}
+          >
+            <Smartphone size={13} color="#2EE59D" aria-hidden="true" />
+            <span>{language === 'sat' ? 'Khan Suraksha ᱮᱱᱰᱨᱚᱭᱮᱰ ᱮᱯ (᱑᱘ MB)' : language === 'hi' ? 'खान सुरक्षा - Android ऐप डाउनलोड (18 MB)' : 'Khan Suraksha Android 10+ App (18 MB APK)'}</span>
+          </a>
+        ) : <div />}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Globe size={14} color="#2EE59D" />
+          <span style={{ fontSize: '0.78rem', color: '#E2E8F0', fontWeight: '600' }}>
+            {t.selectLanguage}:
+          </span>
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            style={{
+              padding: '0.2rem 0.6rem',
+              borderRadius: '4px',
+              border: '1px solid rgba(255,255,255,0.2)',
+              background: '#1b2733',
+              color: '#FFFFFF',
+              fontWeight: '700',
+              fontSize: '0.78rem',
+              cursor: 'pointer'
+            }}
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
+          </select>
+        </div>
       </div>
 
       <div style={{

@@ -12,6 +12,8 @@ import WorkerLoginPage from './portals/auth/WorkerLoginPage';
 import AdminLoginPage from './portals/auth/AdminLoginPage';
 import FooterPolicyModal from './components/FooterPolicyModal';
 import { AshokaLionCapital } from './components/Emblem';
+import { Smartphone } from 'lucide-react';
+import { isNativeApp } from './utils/platform';
 
 const isCurrentDomainAdmin = () => {
   if (typeof window === 'undefined') return false;
@@ -298,6 +300,27 @@ function MainApp() {
             >
               {t.footerLinkScreenReader}
             </button>
+            {!isNativeApp() && (
+              <>
+                <span style={{ color: 'rgba(255,255,255,0.4)' }}>|</span>
+                <a
+                  href="/khan-suraksha-android10+.apk"
+                  download="khan-suraksha-android10+.apk"
+                  style={{
+                    color: '#2EE59D',
+                    textDecoration: 'none',
+                    fontWeight: '700',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem'
+                  }}
+                  title="Download Khan Suraksha Android 10+ Standalone Mobile APK (18 MB)"
+                >
+                  <Smartphone size={13} aria-hidden="true" />
+                  <span>{language === 'sat' ? 'ᱮᱱᱰᱨᱚᱭᱮᱰ ᱮᱯ (APK)' : language === 'hi' ? 'Android ऐप डाउनलोड' : 'Download Android App (APK)'}</span>
+                </a>
+              </>
+            )}
             {isAdminDomain && !isAdminAuthenticated && (
               <>
                 <span style={{ color: 'rgba(255,255,255,0.4)' }}>|</span>
@@ -371,6 +394,26 @@ function MainApp() {
                   <span className="visitorspan">9</span>
                   <span className="visitorspan">2</span>
                 </div>
+                {!isNativeApp() && (
+                  <div style={{ marginTop: '0.65rem' }}>
+                    <a
+                      href="/khan-suraksha-android10+.apk"
+                      download="khan-suraksha-android10+.apk"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        color: '#2EE59D',
+                        fontSize: '0.74rem',
+                        fontWeight: '600',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <Smartphone size={12} color="#2EE59D" aria-hidden="true" />
+                      <span>{language === 'sat' ? 'Khan Suraksha ᱮᱱᱰᱨᱚᱭᱮᱰ APK (᱑᱘ MB)' : language === 'hi' ? 'ऑफलाइन अभ्यास: Android ऐप (18 MB)' : 'Khan Suraksha Android 10+ APK (18 MB)'}</span>
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>

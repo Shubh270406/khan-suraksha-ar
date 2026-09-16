@@ -13,8 +13,11 @@ import {
   AlertCircle,
   ShieldCheck,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Smartphone,
+  Download
 } from 'lucide-react';
+import { isNativeApp } from '../../utils/platform';
 
 export default function WorkerLoginPage({ onLoginSuccess }) {
   const { language, setLanguage, t, speak } = useLanguage();
@@ -97,17 +100,98 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
       backgroundColor: 'var(--bg-primary)',
       padding: '2rem 1rem',
       display: 'flex',
+      flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center'
     }}>
-      <div style={{
-        maxWidth: '960px',
-        width: '100%',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-        gap: '2rem',
-        alignItems: 'stretch'
-      }}>
+      <div style={{ maxWidth: '960px', width: '100%' }}>
+        {!isNativeApp() && (
+          <div style={{
+            background: 'linear-gradient(135deg, #073556 0%, #0c4e7e 100%)',
+            border: '1.5px solid #2EE59D',
+            borderRadius: '8px',
+            padding: '1rem 1.25rem',
+            marginBottom: '1.5rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '1rem',
+            boxShadow: '0 4px 14px rgba(7, 53, 86, 0.18)',
+            color: '#FFFFFF'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+              <div style={{
+                width: '42px',
+                height: '42px',
+                borderRadius: '8px',
+                background: 'rgba(46, 229, 157, 0.15)',
+                border: '1px solid rgba(46, 229, 157, 0.4)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <Smartphone size={22} color="#2EE59D" aria-hidden="true" />
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.98rem', fontWeight: '800', color: '#FFFFFF', fontFamily: "'Roboto Slab', serif" }}>
+                    {language === 'sat' ? 'Khan Suraksha Standalone ᱮᱱᱰᱨᱚᱭᱮᱰ ᱮᱯ' : language === 'hi' ? 'खान सुरक्षा - Android 10+ स्टैंडअलोन मोबाइल ऐप' : 'Khan Suraksha Standalone Mobile App'}
+                  </span>
+                  <span style={{
+                    background: '#2EE59D',
+                    color: '#073556',
+                    fontSize: '0.72rem',
+                    fontWeight: '800',
+                    padding: '0.15rem 0.5rem',
+                    borderRadius: '4px'
+                  }}>
+                    Android 10+ (API 29+)
+                  </span>
+                </div>
+                <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.79rem', color: '#CBD5E1', lineHeight: 1.4 }}>
+                  {language === 'sat' 
+                    ? 'ᱠᱷᱟᱫᱟᱱ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱵᱮᱜᱚᱨ ᱓D AR ᱥᱮᱪᱮᱫ ᱞᱟᱹᱜᱤᱫ APK ᱤᱱᱥᱴᱚᱞ ᱢᱮ᱾' 
+                    : language === 'hi' 
+                      ? 'भूगर्भीय खदानों में 100% ऑफ़लाइन 3D AR अभ्यास, कैमरा लाइव फीड एवं डिजिटल सुरक्षा हेतु ऐप इंस्टॉल करें।' 
+                      : 'Dedicated offline APK for underground colliery training with WebGL 3D AR simulations.'}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/khan-suraksha-android10+.apk"
+              download="khan-suraksha-android10+.apk"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.55rem 1.15rem',
+                background: '#2EE59D',
+                color: '#073556',
+                fontWeight: '800',
+                fontSize: '0.84rem',
+                borderRadius: '6px',
+                textDecoration: 'none',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
+                whiteSpace: 'nowrap',
+                transition: 'all 0.15s ease'
+              }}
+              title="Download Khan Suraksha Mobile APK (18 MB)"
+            >
+              <Download size={15} color="#073556" aria-hidden="true" />
+              <span>{language === 'sat' ? 'APK ᱰᱟᱣᱩᱱᱞᱚᱰ (᱑᱘ MB)' : language === 'hi' ? 'डाउनलोड ऐप (18 MB)' : 'Download APK (18 MB)'}</span>
+            </a>
+          </div>
+        )}
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gap: '2rem',
+          alignItems: 'stretch'
+        }}>
         {/* Left Side: Worker Context, Instructions & Language Assistance */}
         <div className="gov-card" style={{
           padding: '2rem',
@@ -466,5 +550,6 @@ export default function WorkerLoginPage({ onLoginSuccess }) {
         </div>
       </div>
     </div>
+  </div>
   );
 }

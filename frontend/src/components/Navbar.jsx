@@ -25,8 +25,7 @@ import {
   Shield,
   ArrowRight,
   ArrowLeft,
-  LogOut,
-  Smartphone
+  LogOut
 } from 'lucide-react';
 
 export default function Navbar({
@@ -333,31 +332,6 @@ export default function Navbar({
                 </button>
               )}
             </div>
-
-            {/* Android 10+ Standalone App Download (Interactive Action Button) */}
-            <a
-              href="/khan-suraksha-android10+.apk"
-              download="khan-suraksha-android10+.apk"
-              title="Download Khan Suraksha AR Standalone APK (Supports Android 10+ / API 29+)"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.25rem 0.6rem',
-                fontSize: '0.75rem',
-                fontWeight: '700',
-                background: '#047857',
-                color: '#FFFFFF',
-                border: '1px solid #10B981',
-                borderRadius: '4px',
-                textDecoration: 'none',
-                cursor: 'pointer',
-                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)'
-              }}
-            >
-              <Download size={12} color="#FFFFFF" aria-hidden="true" />
-              <span>Android 10+ App</span>
-            </a>
 
             {/* Language Selector Dropdown (EN / HI / SAT) */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>

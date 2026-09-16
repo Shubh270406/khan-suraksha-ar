@@ -23,8 +23,6 @@ import {
   Calendar,
   Building2, 
   Info,
-  Smartphone,
-  Download,
   KeyRound,
   Lock,
   Unlock,
@@ -505,78 +503,6 @@ export default function WorkerPortal({ onActivityOccurred, workerSection = 'modu
             <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0 }}>
               {t.modulesSectionSubtitle}
             </p>
-          </div>
-
-          {/* Android 10+ Dedicated Mobile App Banner (Refined, compact utility bar) */}
-          <div style={{
-            background: '#F0F9FF',
-            border: '1px solid #B4D3F7',
-            borderRadius: '6px',
-            padding: '0.75rem 1rem',
-            marginBottom: '1.5rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '0.85rem',
-            boxShadow: '0 1px 3px rgba(12, 78, 126, 0.08)'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '6px',
-                background: '#E0F2FE',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}>
-                <Smartphone size={20} color="#0c4e7e" aria-hidden="true" />
-              </div>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: '700', color: '#0c4e7e' }}>
-                    {language === 'sat' ? 'Khan Suraksha - ᱮᱱᱰᱨᱚᱭᱮᱰ ᱮᱯ' : language === 'hi' ? 'खान सुरक्षा - Android 10+ ऐप' : 'Khan Suraksha Standalone Mobile APK'}
-                  </h4>
-                  <span style={{
-                    background: '#10B981',
-                    color: '#FFFFFF',
-                    fontSize: '0.75rem',
-                    fontWeight: '700',
-                    padding: '0.15rem 0.5rem',
-                    borderRadius: '3px'
-                  }}>
-                    API 29+ (Android 10 - 15+)
-                  </span>
-                </div>
-                <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.78rem', color: '#475569' }}>
-                  {language === 'sat' ? 'ᱠᱷᱟᱫᱟᱱ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱵᱮᱜᱚᱨ ᱓D AR ᱥᱮᱪᱮᱫ ᱞᱟᱹᱜᱤᱫ APK ᱤᱱᱥᱴᱚᱞ ᱢᱮ᱾' : language === 'hi' ? 'भूगर्भीय खदानों में 100% ऑफ़लाइन 3D AR अभ्यास के लिए ऐप डाउनलोड करें।' : 'Dedicated offline APK for underground colliery training with WebGL 3D AR.'}
-                </p>
-              </div>
-            </div>
-
-            <a
-              href="/khan-suraksha-android10+.apk"
-              download="khan-suraksha-android10+.apk"
-              className="gov-btn-secondary"
-              style={{
-                background: '#FFFFFF',
-                color: '#0c4e7e',
-                fontWeight: '700',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.45rem 0.85rem',
-                borderRadius: '4px',
-                fontSize: '0.80rem',
-                border: '1.5px solid #0c4e7e'
-              }}
-            >
-              <Download size={14} aria-hidden="true" />
-              <span>{language === 'sat' ? 'APK ᱰᱟᱣᱩᱱᱞᱚᱰ (᱑᱘ MB)' : language === 'hi' ? 'डाउनलोड ऐप (18 MB)' : 'Download APK (18 MB)'}</span>
-            </a>
           </div>
 
           {/* Training Modules Grid (Balanced Responsive Layout) */}
