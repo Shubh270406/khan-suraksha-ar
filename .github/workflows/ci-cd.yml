@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x, 22.x]
+        node-version: [22.x, 24.x]
 
     steps:
       - name: Checkout Source Code
@@ -36,8 +36,12 @@ jobs:
         run: |
           cd backend
           node src/server.js &
+          SERVER_PID=$!
           sleep 3
-          curl -f http://localhost:5001/api/health || exit 1
+          curl -f http://localhost:5001/api/health
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS
 
       - name: Install Frontend Dependencies & Build
         run: |
