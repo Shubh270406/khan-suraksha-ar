@@ -52,3 +52,6 @@ Thumbs.db
 tmp/
 temp/
 scratch/
+
+# Local backup archives
+ar_mining.zip
